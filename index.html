@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraction Explorer - Learn Fractions!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>🎯 Fraction Master</h1>
+            <nav class="app-nav">
+                <button class="nav-btn active" data-game="explorer">Fraction Explorer</button>
+                <button class="nav-btn" data-game="numberline">Number Line</button>
+                <button class="nav-btn" data-game="olympics">Fraction Olympics</button>
+            </nav>
+        </header>
+
+        <main class="gamelet-container">
+            <!-- Gamelet 1: Fraction Explorer -->
+            <section id="game-explorer" class="game-view active">
+                <!-- Top Section: Visualizations and Fraction Display -->
+                <section class="top-section">
+                    <!-- Circle Visualization -->
+                    <div class="visualization glass-panel">
+                        <h2>Circle</h2>
+                        <div class="shape-container" id="circle-container">
+                            <!-- SVG will be rendered here -->
+                        </div>
+                    </div>
+
+                    <!-- Fraction Display -->
+                    <div class="fraction-display glass-panel">
+                        <div class="fraction">
+                            <span class="numerator" id="numerator-display">1</span>
+                            <div class="fraction-bar"></div>
+                            <span class="denominator" id="denominator-display">4</span>
+                        </div>
+                        <p class="fraction-text" id="fraction-text">One fourth</p>
+                    </div>
+
+                    <!-- Square Visualization -->
+                    <div class="visualization glass-panel">
+                        <h2>Square</h2>
+                        <div class="shape-container" id="square-container">
+                            <!-- SVG will be rendered here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Controls Section (Below) -->
+                <section class="controls-section glass-panel">
+                    <div class="lever-control">
+                        <label for="numerator-lever">
+                            <span class="lever-label">Numerator</span>
+                            <span class="lever-description">How many parts are shaded</span>
+                        </label>
+                        <div class="lever-wrapper">
+                            <span class="lever-min">1</span>
+                            <input type="range" id="numerator-lever" class="lever" min="1" max="12" value="1">
+                            <span class="lever-max">12</span>
+                        </div>
+                        <output id="numerator-value" class="lever-output">1</output>
+                    </div>
+
+                    <div class="lever-control">
+                        <label for="denominator-lever">
+                            <span class="lever-label">Denominator</span>
+                            <span class="lever-description">Total parts in the whole</span>
+                        </label>
+                        <div class="lever-wrapper">
+                            <span class="lever-min">1</span>
+                            <input type="range" id="denominator-lever" class="lever" min="1" max="12" value="4">
+                            <span class="lever-max">12</span>
+                        </div>
+                        <output id="denominator-value" class="lever-output">4</output>
+                    </div>
+                </section>
+
+                <!-- Educational Hint -->
+                <section class="hint-section glass-panel">
+                    <p class="hint" id="hint-text">
+                        💡 <strong>Tip:</strong> The denominator tells us how many equal parts make up the whole.
+                    </p>
+                </section>
+
+            </section>
+
+            <!-- Gamelet 2: Number Line Game -->
+            <section id="game-numberline" class="game-view">
+                <div class="game-header glass-panel">
+                    <h2>Estimate the Position!</h2>
+                    <div class="target-fraction-container">
+                        <span class="target-fraction" id="target-fraction-display">?</span>
+                    </div>
+                </div>
+
+                <div class="number-line-container glass-panel">
+                    <div id="number-line-svg-wrapper" class="svg-wrapper">
+                        <!-- Number line SVG will be here -->
+                    </div>
+                </div>
+
+                <div class="game-controls glass-panel">
+                    <div class="score-display">
+                        <span class="score-label">Score:</span>
+                        <span id="current-score" class="score-value">0</span>
+                    </div>
+                    <button id="next-round-btn" class="primary-btn" disabled>Target fraction</button>
+                </div>
+            </section>
+
+            <!-- Gamelet 3: Fraction Olympics -->
+            <section id="game-olympics" class="game-view">
+                <div class="olympics-header glass-panel">
+                    <h2>Which fraction is greater?</h2>
+                    <div class="olympics-score">
+                        <span class="score-label">Score:</span>
+                        <span id="olympics-score" class="score-value">0</span>
+                        <span class="streak-label">Streak:</span>
+                        <span id="olympics-streak" class="streak-value">0</span>
+                        <span class="max-streak-label">Best:</span>
+                        <span id="olympics-max-streak" class="max-streak-value">0</span>
+                    </div>
+                </div>
+
+                <div class="olympics-arena glass-panel">
+                    <div class="fraction-card" id="fraction-left">
+                        <div class="card-fraction">
+                            <span class="card-numerator">1</span>
+                            <div class="card-fraction-bar"></div>
+                            <span class="card-denominator">2</span>
+                        </div>
+                        <div class="card-circle" id="olympics-circle-left"></div>
+                    </div>
+
+                    <div class="vs-divider">
+                        <span>VS</span>
+                    </div>
+
+                    <div class="fraction-card" id="fraction-right">
+                        <div class="card-fraction">
+                            <span class="card-numerator">1</span>
+                            <div class="card-fraction-bar"></div>
+                            <span class="card-denominator">3</span>
+                        </div>
+                        <div class="card-circle" id="olympics-circle-right"></div>
+                    </div>
+                </div>
+
+                <div class="olympics-feedback glass-panel" id="olympics-feedback">
+                    <p class="feedback-message" id="feedback-message">Click on the greater fraction!</p>
+                </div>
+
+                <div class="olympics-controls glass-panel">
+                    <button id="olympics-next-btn" class="primary-btn" disabled>Next Round</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>Gamelet #1: Fraction Basics</p>
+        </footer>
+    </div>
+
+    <script src="Visualizer.js"></script>
+    <script src="NumberLineGame.js"></script>
+    <script src="FractionOlympics.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
